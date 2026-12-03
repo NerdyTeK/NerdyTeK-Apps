@@ -1,0 +1,52 @@
+# Builds the bundle from the newest release of each app and publishes it.
+# Start it from the Actions tab: Release -> Run workflow.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the newest release of each app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dl "out/NerdyTeK Apps" dist
+          for repo in NerdyTeK-Music NerdyTeK-GoXLR; do
+            gh release download --repo "NerdyTeK/$repo" --pattern '*.zip' --dir "dl/$repo"
+            n=$(ls "dl/$repo"/*.zip | wc -l); if [ "$n" != "1" ]; then echo "expected one zip for $repo, got $n"; exit 1; fi
+            unzip -q "dl/$repo"/*.zip -d "out/NerdyTeK Apps"
+          done
+          test -f "out/NerdyTeK Apps/NerdyTeK Music/Start NerdyTeK Music.cmd"
+          test -f "out/NerdyTeK Apps/NerdyTeK GoXLR/Start NerdyTeK GoXLR.cmd"
+          cp bundle/* "out/NerdyTeK Apps/"
+          mv=$(grep -m1 '^\$Version = ' "out/NerdyTeK Apps/NerdyTeK Music/NerdyTeK Music.ps1" | tr -d '\r' | sed "s/.*= '\(.*\)'.*/\1/")
+          gv=$(grep -m1 '^\$Version = ' "out/NerdyTeK Apps/NerdyTeK GoXLR/NerdyTeK GoXLR.ps1" | tr -d '\r' | sed "s/.*= '\(.*\)'.*/\1/")
+          if [ -z "$mv" ] || [ -z "$gv" ]; then echo "could not read the versions"; exit 1; fi
+          echo "MV=$mv" >> "$GITHUB_ENV"; echo "GV=$gv" >> "$GITHUB_ENV"
+          (cd out && zip -qr "../dist/NerdyTeK-Apps-Music-$mv-GoXLR-$gv.zip" "NerdyTeK Apps")
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="bundle-music-$MV-goxlr-$GV"
+          if gh release view "$tag" >/dev/null 2>&1; then tag="$tag-$(date -u +%Y%m%d-%H%M)"; fi
+          printf '%s\n' \
+            "Both apps in one zip: **NerdyTeK Music $MV** and **NerdyTeK GoXLR $GV (beta)**." \
+            "" \
+            "**Start it:** unzip anywhere and double-click **Start BOTH (Music + mixer).cmd**, or start just one of them." \
+            "" \
+            "Each app works alone. Run both and the mixer docks under the Music bar. The mixer is a beta and can have errors; it opens in Preview, which cannot change your sound." \
+            "" \
+            "Want only one? [Music](https://github.com/NerdyTeK/NerdyTeK-Music/releases/latest) or [the mixer](https://github.com/NerdyTeK/NerdyTeK-GoXLR/releases/latest)." \
+            "" \
+            "Free to use and share. All rights reserved by TeK (NerdyTeK)." > notes.md
+          gh release create "$tag" dist/*.zip --target "$GITHUB_SHA" --title "NerdyTeK Apps: Music $MV + GoXLR $GV" --notes-file notes.md
