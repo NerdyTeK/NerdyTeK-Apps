@@ -8,6 +8,8 @@
 | **NerdyTeK Music** | A small bar over your game: see the song, skip it, turn it down | [Music only](https://github.com/NerdyTeK/NerdyTeK-Music) |
 | **NerdyTeK GoXLR** (beta) | A small, clean control panel for the TC-Helicon GoXLR | [Mixer only](https://github.com/NerdyTeK/NerdyTeK-GoXLR) |
 
+> **No GoXLR?** [NerdyTeK Audio](https://github.com/NerdyTeK/NerdyTeK-Audio) is the same small bar for plain Windows sound: main volume, mic and every app. It is its own download and links under the Music bar the same way.
+
 ## Start
 
 1. Download the zip from [Releases](https://github.com/NerdyTeK/NerdyTeK-Apps/releases/latest) and unzip it anywhere.
