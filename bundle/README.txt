@@ -6,7 +6,7 @@ WHAT IS IN HERE
 
 START
   Unzip this folder anywhere, then double-click one:
-    Start BOTH (Music + mixer)   Music first, then the mixer, which docks under the Music bar
+    Start BOTH (Music + mixer)   both at once; the mixer docks under the Music bar by itself
     Start Music                  just the music bar
     Start GoXLR mixer            just the mixer
   Keep the two app folders next to these start files.
