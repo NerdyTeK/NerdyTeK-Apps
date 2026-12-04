@@ -2,7 +2,7 @@
 
 **NerdyTeK Music + NerdyTeK GoXLR in one download.** Two small Windows apps for gaming and streaming that work alone or together.
 
-▶ [Watch the 3-minute video of everything](https://youtu.be/b1dP_FlbFqk)
+▶ [Watch the 3-minute video of everything](https://youtu.be/b1dP_FlbFqk) · [Watch the short](https://youtube.com/shorts/zGj213O88WY)
 
 | | What it is | Get it |
 |---|---|---|
